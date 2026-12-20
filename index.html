@@ -2477,7 +2477,8 @@ function renderAllocation(){
  const labels=[['fixed','Renda fixa'],['stocks','Ações'],['fiis','FIIs'],['etfs','ETFs / Exterior'],['cash','Caixa e contas'],['crypto','Criptomoedas']];
  const total=labels.reduce((s,[k])=>s+Number(a[k]||0),0)||1;
  $('allocationchart').innerHTML='<div style="height:13px;display:flex;border-radius:20px;overflow:hidden;background:#26394b">'+labels.map(([k])=>`<span style="width:${(Number(a[k]||0)/total*100)}%;background:${({fixed:'#63d9aa',stocks:'#84b5ff',fiis:'#c2a5ff',etfs:'#f1c979',cash:'#6dc7d1',crypto:'#ff9292'})[k]}"></span>`).join('')+'</div>';
- $('allocationlist').innerHTML=labels.map(([k,n])=>`<div class="historyrow"><span>${n} · ${(Number(a[k]||0)/total*100).toFixed(1).replace('.',',')}%</span><b>${brl(a[k]||0)}</b></div>`).join('');
+ const allocationColors={fixed:'#63d9aa',stocks:'#84b5ff',fiis:'#c2a5ff',etfs:'#f1c979',cash:'#6dc7d1',crypto:'#ff9292'};
+ $('allocationlist').innerHTML=labels.map(([k,n])=>`<div class="historyrow"><span style="display:flex;align-items:center;gap:8px"><i aria-hidden="true" style="display:inline-block;width:9px;height:9px;min-width:9px;border-radius:3px;background:${allocationColors[k]}"></i><span>${n} · ${(Number(a[k]||0)/total*100).toFixed(1).replace('.',',')}%</span></span><b>${brl(a[k]||0)}</b></div>`).join('');
 }
 
 function recordWealthSnapshot(){
